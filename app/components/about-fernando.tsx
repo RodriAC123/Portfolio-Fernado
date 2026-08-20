@@ -1,3 +1,5 @@
+import { ATTENTION_HOURS, CURRENT_OFFICE } from "../professional-contact";
+
 const experience = [
   "Consultorio kinésico Kine Kids · Resistencia",
   "Consultorio privado Kine Centro · Puerto Vilelas",
@@ -52,8 +54,22 @@ export function AboutFernando() {
         </ol>
         <article className="current-role" aria-label="Actividad profesional actual">
           <p><span aria-hidden="true" /> Actualidad</p>
-          <h4>Policonsultorios<br /><strong>M+A Salud</strong></h4>
-          <span>Servicios de Kinesiología · Resistencia</span>
+          <div className="current-role-heading">
+            <h4>Policonsultorios<br /><strong>{CURRENT_OFFICE.name}</strong></h4>
+            <address>{CURRENT_OFFICE.address}</address>
+          </div>
+          <div className="current-role-schedule">
+            <p>Horarios de atención</p>
+            <ul>
+              {ATTENTION_HOURS.map(({ day, hours }) => (
+                <li key={day}>
+                  <span>{day}</span>
+                  <strong>{hours}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a className="current-role-cta" href="#contacto">Solicitar turno <span aria-hidden="true">↘</span></a>
         </article>
       </div>
     </section>

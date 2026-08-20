@@ -1,12 +1,15 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useRef, useState } from "react";
+import {
+  ATTENTION_HOURS,
+  CURRENT_OFFICE,
+  PROFESSIONAL_EMAIL,
+} from "../professional-contact";
 
 type FieldName = "name" | "email" | "message";
 type FormValues = Record<FieldName, string>;
 type FormErrors = Partial<Record<FieldName, string>>;
-
-const CONTACT_EMAIL = "";
 
 const getError = (field: FieldName, value: string) => {
   const cleanValue = value.trim();
@@ -55,12 +58,8 @@ export function Contact() {
     const body = encodeURIComponent(
       `Nombre: ${values.name.trim()}\nEmail: ${values.email.trim()}\n\nMensaje:\n${values.message.trim()}`,
     );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setStatus(
-      CONTACT_EMAIL
-        ? "Se abrió tu aplicación de correo con la consulta preparada."
-        : "Se abrió tu aplicación de correo. Falta incorporar el destinatario profesional antes de enviar.",
-    );
+    window.location.href = `mailto:${PROFESSIONAL_EMAIL}?subject=${subject}&body=${body}`;
+    setStatus("Se abrió tu aplicación de correo con la consulta preparada.");
   };
 
   return (
@@ -70,12 +69,33 @@ export function Contact() {
           <p className="micro-label"><span>04</span> Contacto</p>
           <h2 id="contact-title">Solicitar<br />un turno.</h2>
           <p>Prepará tu consulta para contactar a Fernando de forma clara y directa.</p>
-          <a className="mail-link" href="mailto:?subject=Consulta%20kinesiológica">
-            Abrir aplicación de correo <span aria-hidden="true">↗</span>
-          </a>
-          {!CONTACT_EMAIL && (
-            <p className="contact-notice">El email profesional no fue incluido en la información disponible.</p>
-          )}
+
+          <div className="contact-details">
+            <div className="contact-location">
+              <p>Lugar de atención</p>
+              <strong>{CURRENT_OFFICE.name}</strong>
+              <address>{CURRENT_OFFICE.address}</address>
+            </div>
+
+            <div className="contact-schedule" aria-labelledby="contact-schedule-title">
+              <p id="contact-schedule-title">Horarios</p>
+              <ul>
+                {ATTENTION_HOURS.map(({ day, hours }) => (
+                  <li key={day}>
+                    <span>{day}</span>
+                    <strong>{hours}</strong>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="contact-email">
+              <p>Email</p>
+              <a className="mail-link" href={`mailto:${PROFESSIONAL_EMAIL}`}>
+                {PROFESSIONAL_EMAIL} <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
         </div>
 
         <form ref={formRef} className="contact-form" onSubmit={handleSubmit} noValidate>
