@@ -1,56 +1,72 @@
 export function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
-      <div className="hero-orbit hero-orbit--outer" aria-hidden="true" />
-      <div className="hero-orbit hero-orbit--inner" aria-hidden="true" />
+      <div className="motion-field" aria-hidden="true">
+        <span className="motion-path motion-path--one" />
+        <span className="motion-path motion-path--two" />
+        <span className="motion-point motion-point--one" />
+        <span className="motion-point motion-point--two" />
+      </div>
 
       <div className="hero-shell">
-        <div className="hero-kicker reveal reveal--one">
-          <span aria-hidden="true">01</span>
+        <div className="hero-index reveal reveal--one">
+          <span>01</span>
           <p>Kinesiología y Fisiatría</p>
         </div>
 
-        <h1 id="hero-title" className="hero-title" aria-label="Fernando Augusto Zárate">
-          <span className="title-line reveal reveal--two">Fernando</span>
-          <span className="title-line title-line--offset reveal reveal--three">Augusto Zárate</span>
-        </h1>
+        <div className="hero-stage">
+          <h1 id="hero-title" className="hero-title" aria-label="Fernando Augusto Zárate">
+            <span className="name name--first reveal reveal--two">Fernando</span>
+            <span className="name-middle reveal reveal--three">Augusto</span>
+            <span className="name name--last reveal reveal--four">Zárate</span>
+          </h1>
 
-        <div className="portrait-stage reveal reveal--four" aria-label="Espacio preparado para el retrato profesional de Fernando Zárate">
-          <div className="portrait-placeholder">
-            <span className="portrait-monogram" aria-hidden="true">FZ</span>
-            <span className="portrait-caption">Retrato profesional</span>
-          </div>
-          <span className="portrait-ring" aria-hidden="true" />
-          <p className="portrait-note"><span /> Movimiento · Recuperación</p>
-        </div>
-
-        <div className="hero-content reveal reveal--five">
-          <div className="credentials">
-            <p>Lic. en Kinesiología y Fisiatría</p>
-            <span>M.P. 915</span>
-          </div>
-          <p className="hero-description">
-            Atención kinesiológica en consultorios y a domicilio, respaldada por
-            formación en <strong>Kinesiología Deportiva</strong>.
-          </p>
-          <div className="hero-actions">
-            <a className="button button--primary" href="#contacto">
-              Solicitar turno <span aria-hidden="true">↗</span>
-            </a>
-            <a className="button button--secondary" href="#experiencia">
-              Conocer mi experiencia
-            </a>
+          <div className="portrait-composition reveal reveal--three">
+            <div
+              className="portrait-placeholder"
+              role="img"
+              aria-label="Espacio preparado para el retrato profesional de Fernando Zárate"
+            >
+              <span className="portrait-axis" aria-hidden="true" />
+              <span className="portrait-monogram" aria-hidden="true">FZ</span>
+              <span className="portrait-caption">Retrato profesional</span>
+            </div>
+            <span className="body-arc body-arc--one" aria-hidden="true" />
+            <span className="body-arc body-arc--two" aria-hidden="true" />
+            <span className="portrait-sequence" aria-hidden="true">01 · 02 · 03</span>
           </div>
         </div>
 
-        <div className="hero-aside reveal reveal--five" aria-label="Enfoque profesional">
-          <span className="aside-line" aria-hidden="true" />
-          <p>Salud</p><p>Movimiento</p><p>Confianza</p>
+        <div className="professional-note reveal reveal--five">
+          <span className="note-rule" aria-hidden="true" />
+          <p>Lic. en Kinesiología<br />y Fisiatría</p>
+          <strong>M.P. 915</strong>
         </div>
 
-        <a className="scroll-cue reveal reveal--five" href="#experiencia" aria-label="Ir a experiencia">
-          <span aria-hidden="true" /> Explorar
-        </a>
+        <div className="focus-note reveal reveal--five">
+          <span>Formación</span>
+          <p>Kinesiología<br />Deportiva</p>
+        </div>
+
+        <p className="hero-description reveal reveal--five">
+          Atención kinesiológica en consultorios y a domicilio.
+        </p>
+
+        <div className="hero-actions reveal reveal--five">
+          <a className="action action--primary" href="#contacto">
+            <span>Solicitar<br />turno</span>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a className="action action--secondary" href="#experiencia">
+            Conocer mi experiencia <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div className="movement-legend reveal reveal--five" aria-label="Conceptos de marca">
+          <span>Movimiento</span><i aria-hidden="true" />
+          <span>Recuperación</span><i aria-hidden="true" />
+          <span>Precisión</span>
+        </div>
       </div>
     </section>
   );
