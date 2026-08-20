@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useRef, useState } from "react";
 
 type FieldName = "name" | "email" | "message";
 type FormValues = Record<FieldName, string>;
@@ -21,6 +21,7 @@ export function Contact() {
   const [values, setValues] = useState<FormValues>({ name: "", email: "", message: "" });
   const [errors, setErrors] = useState<FormErrors>({});
   const [status, setStatus] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const field = event.target.name as FieldName;
@@ -44,6 +45,9 @@ export function Contact() {
 
     if (Object.keys(nextErrors).length > 0) {
       setStatus("Revisá los campos señalados antes de continuar.");
+      const firstField = Object.keys(nextErrors)[0];
+      const firstInvalid = formRef.current?.querySelector<HTMLElement>(`[name="${firstField}"]`);
+      window.requestAnimationFrame(() => firstInvalid?.focus());
       return;
     }
 
@@ -74,7 +78,7 @@ export function Contact() {
           )}
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit} noValidate>
+        <form ref={formRef} className="contact-form" onSubmit={handleSubmit} noValidate>
           <div className="field">
             <label htmlFor="contact-name">Nombre</label>
             <input
@@ -82,6 +86,8 @@ export function Contact() {
               name="name"
               type="text"
               autoComplete="name"
+              required
+              minLength={2}
               value={values.name}
               onChange={handleChange}
               aria-invalid={Boolean(errors.name)}
@@ -97,6 +103,7 @@ export function Contact() {
               name="email"
               type="email"
               autoComplete="email"
+              required
               value={values.email}
               onChange={handleChange}
               aria-invalid={Boolean(errors.email)}
@@ -111,6 +118,8 @@ export function Contact() {
               id="contact-message"
               name="message"
               rows={4}
+              required
+              minLength={10}
               value={values.message}
               onChange={handleChange}
               aria-invalid={Boolean(errors.message)}

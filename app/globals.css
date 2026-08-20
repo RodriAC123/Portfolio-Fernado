@@ -1332,6 +1332,160 @@ button:focus-visible, a:focus-visible {
   }
 }
 
+/* Pulido final de ritmo, trayectoria e interacción */
+::selection { background: var(--aqua); color: var(--deep-navy); }
+
+.about,
+.education,
+.contact,
+.final-cta {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+}
+
+.about,
+.education,
+.contact { padding-block: clamp(4.75rem, 8vw, 7.5rem); }
+
+.section-heading h2 {
+  max-width: 50rem;
+  font-size: clamp(2.65rem, 10.5vw, 5.9rem);
+  line-height: 0.94;
+}
+
+.career { position: relative; }
+
+.current-role {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+  background: var(--deep-navy);
+  color: var(--soft-white);
+  isolation: isolate;
+}
+
+.current-role::before {
+  position: absolute;
+  z-index: -1;
+  right: -5rem;
+  bottom: -5rem;
+  width: 11rem;
+  height: 11rem;
+  border: 1px solid rgba(101, 199, 197, 0.32);
+  border-radius: 48% 52% 56% 44% / 42% 45% 55% 58%;
+  content: "";
+  transform: rotate(-18deg);
+}
+
+.current-role > p {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--aqua);
+  font-size: 0.58rem;
+  font-weight: 760;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.current-role > p span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 0 0.35rem rgba(101, 199, 197, 0.12);
+}
+
+.current-role h4 {
+  margin: 2.8rem 0 1.2rem;
+  font-size: clamp(1.8rem, 8vw, 3.15rem);
+  font-weight: 430;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+
+.current-role h4 strong { color: var(--aqua); font-weight: 610; }
+.current-role > span { display: block; max-width: 15rem; color: rgba(247, 250, 252, 0.58); font-size: 0.7rem; line-height: 1.5; }
+
+.education-step--sports { isolation: isolate; }
+.education-step--sports::after {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: -1rem;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--aqua), transparent);
+  content: "";
+}
+
+.contact-heading h2 { font-size: clamp(3.25rem, 14vw, 7.1rem); }
+
+.field:focus-within label { color: var(--deep-navy); }
+.field input:hover, .field textarea:hover { border-bottom-color: rgba(18, 48, 74, 0.5); }
+
+.submit-button {
+  min-height: 4.25rem;
+  border-color: var(--aqua);
+  background: var(--aqua);
+  color: var(--deep-navy);
+}
+
+.submit-button:hover { border-color: var(--deep-navy); background: var(--deep-navy); color: var(--soft-white); }
+
+.submit-button:active,
+.nav-cta:active,
+.action:active,
+.final-cta-shell > a:active { transform: translateY(0) scale(0.985); }
+
+.mail-link:hover { color: var(--deep-navy); border-bottom-color: var(--deep-navy); }
+.site-footer nav a:focus-visible, .desktop-nav a:focus-visible { color: var(--deep-navy); }
+
+@media (min-width: 58rem) {
+  .current-role {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 0.65fr 1fr 0.8fr;
+    gap: 2rem;
+    align-items: end;
+    padding: 1.75rem 2rem;
+  }
+
+  .current-role h4 { margin: 2rem 0 0; }
+  .current-role > span { justify-self: end; }
+  .education-step--sports::after { left: -2rem; }
+  .contact-heading h2 { font-size: clamp(4.8rem, 7.5vw, 7.25rem); }
+}
+
+@media (min-width: 72rem) {
+  .career {
+    grid-template-columns: minmax(15rem, 0.68fr) minmax(24rem, 1.12fr) minmax(17rem, 0.7fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  .current-role {
+    grid-column: 3;
+    display: block;
+    min-height: 25rem;
+    padding: 1.75rem;
+  }
+
+  .current-role h4 { margin-top: 6.5rem; }
+  .current-role > span { margin-top: 2rem; }
+}
+
+@media (max-width: 34.99rem) {
+  .nav-shell, .hero-shell, .section-shell { width: min(100% - 1.5rem, 88rem); }
+  .hero-actions { grid-template-columns: minmax(8.75rem, 0.8fr) minmax(0, 1.2fr); }
+  .action--primary, .action--secondary { min-height: 6.25rem; padding: 0.85rem; }
+  .career-list p { font-size: 0.84rem; line-height: 1.45; }
+  .education-step h3 { font-size: clamp(1.65rem, 6.8vw, 2.4rem); }
+  .contact-shell { gap: 3.25rem; }
+  .footer-shell { gap: 2rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }

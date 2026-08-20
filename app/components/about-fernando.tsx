@@ -5,7 +5,6 @@ const experience = [
   "Masajes descontracturantes y relajantes a domicilio",
   "U.E.G.P. N.º 201 Casa Grande · Fontana",
   "CIRK · Centro Integral de Rehabilitación Kinésica · Barranqueras",
-  "Policonsultorios M+A Salud · Resistencia · Actualidad",
 ];
 
 export function AboutFernando() {
@@ -51,6 +50,11 @@ export function AboutFernando() {
             </li>
           ))}
         </ol>
+        <article className="current-role" aria-label="Actividad profesional actual">
+          <p><span aria-hidden="true" /> Actualidad</p>
+          <h4>Policonsultorios<br /><strong>M+A Salud</strong></h4>
+          <span>Servicios de Kinesiología · Resistencia</span>
+        </article>
       </div>
     </section>
   );

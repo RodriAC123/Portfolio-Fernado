@@ -12,6 +12,7 @@ const navigation = [
 
 export function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("#inicio");
   const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
 
@@ -55,6 +56,23 @@ export function SiteHeader() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter((section): section is Element => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target.id) setActiveHash(`#${visible.target.id}`);
+      },
+      { rootMargin: "-28% 0px -58%", threshold: [0, 0.2, 0.5] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   const closeMenu = () => setIsOpen(false);
 
   return (
@@ -66,8 +84,14 @@ export function SiteHeader() {
         </a>
 
         <nav className="desktop-nav" aria-label="Navegación principal">
-          {navigation.map((item, index) => (
-            <a className={index === 0 ? "is-active" : undefined} href={item.href} key={item.href}>
+          {navigation.map((item) => (
+            <a
+              className={activeHash === item.href ? "is-active" : undefined}
+              href={item.href}
+              key={item.href}
+              aria-current={activeHash === item.href ? "location" : undefined}
+              onClick={() => setActiveHash(item.href)}
+            >
               {item.label}
             </a>
           ))}
@@ -101,10 +125,14 @@ export function SiteHeader() {
         <nav aria-label="Navegación móvil">
           {navigation.map((item, index) => (
             <a
-              className={index === 0 ? "is-active" : undefined}
+              className={activeHash === item.href ? "is-active" : undefined}
               href={item.href}
               key={item.href}
-              onClick={closeMenu}
+              aria-current={activeHash === item.href ? "location" : undefined}
+              onClick={() => {
+                setActiveHash(item.href);
+                closeMenu();
+              }}
               tabIndex={isOpen ? 0 : -1}
             >
               <span>0{index + 1}</span>{item.label}
