@@ -6,7 +6,7 @@ const navigation = [
   { label: "Inicio", href: "#inicio" },
   { label: "Sobre mí", href: "#sobre-mi" },
   { label: "Experiencia", href: "#experiencia" },
-  { label: "Servicios", href: "#servicios" },
+  { label: "Formación", href: "#formacion" },
   { label: "Contacto", href: "#contacto" },
 ];
 
