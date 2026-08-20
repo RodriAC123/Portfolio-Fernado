@@ -1,5 +1,14 @@
-import { BrandCanvas } from "./components/brand-canvas";
+import { Hero } from "./components/hero";
+import { SiteHeader } from "./components/site-header";
 
 export default function Home() {
-  return <BrandCanvas />;
+  return (
+    <>
+      <a className="skip-link" href="#inicio">Saltar al contenido</a>
+      <SiteHeader />
+      <main>
+        <Hero />
+      </main>
+    </>
+  );
 }
