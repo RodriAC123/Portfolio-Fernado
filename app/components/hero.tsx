@@ -1,3 +1,5 @@
+import { PROFESSIONAL_CV_PATH } from "../professional-contact";
+
 export function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="hero-title">
@@ -60,6 +62,11 @@ export function Hero() {
           <a className="action action--secondary" href="#experiencia">
             Conocer mi experiencia <span aria-hidden="true">→</span>
           </a>
+          {PROFESSIONAL_CV_PATH && (
+            <a className="action action--cv" href={PROFESSIONAL_CV_PATH} download>
+              Descargar CV <span aria-hidden="true">↓</span>
+            </a>
+          )}
         </div>
 
         <div className="movement-legend reveal reveal--five" aria-label="Conceptos de marca">

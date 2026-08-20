@@ -5,6 +5,8 @@ import {
   ATTENTION_HOURS,
   CURRENT_OFFICE,
   PROFESSIONAL_EMAIL,
+  PROFESSIONAL_WHATSAPP_DISPLAY,
+  PROFESSIONAL_WHATSAPP_URL,
 } from "../professional-contact";
 
 type FieldName = "name" | "email" | "message";
@@ -71,6 +73,11 @@ export function Contact() {
           <p>Prepará tu consulta para contactar a Fernando de forma clara y directa.</p>
 
           <div className="contact-details">
+            <div className="contact-identity">
+              <strong>Fernando Augusto Zárate</strong>
+              <span>Lic. en Kinesiología y Fisiatría · M.P. 915</span>
+            </div>
+
             <div className="contact-location">
               <p>Lugar de atención</p>
               <strong>{CURRENT_OFFICE.name}</strong>
@@ -89,11 +96,22 @@ export function Contact() {
               </ul>
             </div>
 
-            <div className="contact-email">
-              <p>Email</p>
-              <a className="mail-link" href={`mailto:${PROFESSIONAL_EMAIL}`}>
-                {PROFESSIONAL_EMAIL} <span aria-hidden="true">↗</span>
-              </a>
+            <div className="contact-channels" aria-label="Medios de contacto">
+              <div className="contact-channel contact-channel--whatsapp">
+                <p>WhatsApp</p>
+                <a
+                  href={PROFESSIONAL_WHATSAPP_URL}
+                  aria-label={`Contactar a Fernando Augusto Zárate por WhatsApp al ${PROFESSIONAL_WHATSAPP_DISPLAY}`}
+                >
+                  {PROFESSIONAL_WHATSAPP_DISPLAY} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div className="contact-channel contact-channel--email">
+                <p>Email</p>
+                <a className="mail-link" href={`mailto:${PROFESSIONAL_EMAIL}`}>
+                  {PROFESSIONAL_EMAIL} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
