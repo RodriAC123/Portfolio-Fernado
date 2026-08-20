@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { PROFESSIONAL_CV_PATH } from "../professional-contact";
 
 export function Hero() {
@@ -24,14 +25,16 @@ export function Hero() {
           </h1>
 
           <div className="portrait-composition reveal reveal--three">
-            <div
-              className="portrait-placeholder"
-              role="img"
-              aria-label="Espacio preparado para el retrato profesional de Fernando Zárate"
-            >
+            <div className="portrait-frame">
+              <Image
+                src="/perfil.jpg.jpeg"
+                alt="Fernando Augusto Zárate con su uniforme profesional"
+                width={1159}
+                height={1600}
+                sizes="(min-width: 78rem) 20rem, (min-width: 58rem) 21vw, 56vw"
+                priority
+              />
               <span className="portrait-axis" aria-hidden="true" />
-              <span className="portrait-monogram" aria-hidden="true">FZ</span>
-              <span className="portrait-caption">Retrato profesional</span>
             </div>
             <span className="body-arc body-arc--one" aria-hidden="true" />
             <span className="body-arc body-arc--two" aria-hidden="true" />
@@ -62,11 +65,9 @@ export function Hero() {
           <a className="action action--secondary" href="#experiencia">
             Conocer mi experiencia <span aria-hidden="true">→</span>
           </a>
-          {PROFESSIONAL_CV_PATH && (
-            <a className="action action--cv" href={PROFESSIONAL_CV_PATH} download>
-              Descargar CV <span aria-hidden="true">↓</span>
-            </a>
-          )}
+          <a className="action action--cv" href={PROFESSIONAL_CV_PATH} download>
+            Descargar CV <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
         <div className="movement-legend reveal reveal--five" aria-label="Conceptos de marca">

@@ -663,55 +663,23 @@ button:focus-visible, a:focus-visible {
   transform: translateX(-50%);
 }
 
-.portrait-placeholder {
+.portrait-frame {
   position: relative;
-  display: grid;
   width: 100%;
   aspect-ratio: 0.72;
   overflow: hidden;
-  place-items: center;
   border: 0;
   border-radius: 0;
-  background:
-    radial-gradient(circle at 50% 30%, rgba(247, 250, 252, 0.9) 0 7%, transparent 7.5%),
-    radial-gradient(ellipse at 50% 68%, rgba(18, 48, 74, 0.13) 0 27%, transparent 27.5%),
-    var(--light-aqua);
+  background: var(--light-aqua);
   clip-path: polygon(12% 4%, 74% 0, 98% 18%, 91% 78%, 65% 100%, 8% 88%, 0 28%);
 }
 
-.portrait-placeholder::before {
-  position: absolute;
-  inset: 8% 10%;
-  border: 1px solid rgba(18, 48, 74, 0.1);
-  border-radius: 48% 52% 47% 53% / 38% 41% 59% 62%;
-  content: "";
-}
-
-.portrait-placeholder::after {
-  right: -4%;
-  bottom: 18%;
-  width: 62%;
-  height: 1px;
-  border: 0;
-  border-radius: 0;
-  background: var(--aqua);
-  transform: rotate(-24deg);
-}
-
-.portrait-monogram {
-  color: rgba(18, 48, 74, 0.12);
-  font-size: clamp(5.5rem, 28vw, 9rem);
-  font-weight: 650;
-  letter-spacing: -0.12em;
-  line-height: 1;
-}
-
-.portrait-caption {
-  bottom: 1.1rem;
-  left: 1.2rem;
-  color: var(--slate);
-  font-size: 0.56rem;
-  letter-spacing: 0.12em;
+.portrait-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
 }
 
 .portrait-axis {
