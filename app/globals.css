@@ -682,16 +682,6 @@ button:focus-visible, a:focus-visible {
   object-position: 50% 42%;
 }
 
-.portrait-axis {
-  position: absolute;
-  top: 5%;
-  bottom: 4%;
-  left: 50%;
-  width: 1px;
-  background: rgba(101, 199, 197, 0.55);
-  transform: rotate(8deg);
-}
-
 .body-arc {
   position: absolute;
   z-index: -1;
@@ -1220,6 +1210,17 @@ button:focus-visible, a:focus-visible {
 }
 .contact-channel--whatsapp a { color: var(--deep-navy); }
 .contact-channel a:hover { border-bottom-color: var(--deep-navy); }
+
+.contact-channel-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
 
 .mail-link {
   display: inline-flex;

@@ -13,6 +13,24 @@ type FieldName = "name" | "email" | "message";
 type FormValues = Record<FieldName, string>;
 type FormErrors = Partial<Record<FieldName, string>>;
 
+function WhatsAppIcon() {
+  return (
+    <svg className="contact-channel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  );
+}
+
+function EmailIcon() {
+  return (
+    <svg className="contact-channel-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
+
 const getError = (field: FieldName, value: string) => {
   const cleanValue = value.trim();
   if (!cleanValue) return "Este campo es obligatorio.";
@@ -103,12 +121,14 @@ export function Contact() {
                   href={PROFESSIONAL_WHATSAPP_URL}
                   aria-label={`Contactar a Fernando Augusto Zárate por WhatsApp al ${PROFESSIONAL_WHATSAPP_DISPLAY}`}
                 >
+                  <WhatsAppIcon />
                   {PROFESSIONAL_WHATSAPP_DISPLAY} <span aria-hidden="true">↗</span>
                 </a>
               </div>
               <div className="contact-channel contact-channel--email">
                 <p>Email</p>
                 <a className="mail-link" href={`mailto:${PROFESSIONAL_EMAIL}`}>
+                  <EmailIcon />
                   {PROFESSIONAL_EMAIL} <span aria-hidden="true">↗</span>
                 </a>
               </div>

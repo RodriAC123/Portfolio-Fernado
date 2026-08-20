@@ -34,7 +34,6 @@ export function Hero() {
                 sizes="(min-width: 78rem) 20rem, (min-width: 58rem) 21vw, 56vw"
                 priority
               />
-              <span className="portrait-axis" aria-hidden="true" />
             </div>
             <span className="body-arc body-arc--one" aria-hidden="true" />
             <span className="body-arc body-arc--two" aria-hidden="true" />
